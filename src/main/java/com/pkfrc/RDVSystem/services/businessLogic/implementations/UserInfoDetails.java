@@ -1,4 +1,4 @@
-package com.pkfrc.RDVSystem.services.implementations;
+package com.pkfrc.RDVSystem.services.businessLogic.implementations;
 
 
 import com.pkfrc.RDVSystem.models.UserInfo;
@@ -12,12 +12,12 @@ import java.util.stream.Collectors;
 
 public class UserInfoDetails implements UserDetails {
 
-    private String username; // Changed from 'name' to 'email' for clarity
+    private String username;
     private String password;
     private List<GrantedAuthority> authorities;
 
     public UserInfoDetails(UserInfo userInfo) {
-        this.username = userInfo.getEmail(); // Use email as username
+        this.username = userInfo.getEmail();
         this.password = userInfo.getPassword();
         this.authorities = List.of(userInfo.getRoles().split(","))
                 .stream()

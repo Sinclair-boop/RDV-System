@@ -12,7 +12,7 @@ public class UserInfoMapper {
 
     public UserInfo toEntity(RegisterRequest dto){
         var entity = userInfoMapper.toEntity(dto);
-        entity.setRoles(dto.getRoles().name());
+        entity.setRoles(dto.roles().name());
         return entity;
     }
 }

@@ -11,7 +11,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @Builder
 @Table(name = "T_Service")
-public class Service {
+public class Services extends AbstractEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

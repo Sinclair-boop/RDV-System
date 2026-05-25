@@ -1,9 +1,9 @@
 package com.pkfrc.RDVSystem.controller.implementations;
 
-import com.pkfrc.RDVSystem.MainResponse;
+import com.pkfrc.RDVSystem.utils.MainResponse;
 import com.pkfrc.RDVSystem.controller.interfaces.UserManagementController;
 import com.pkfrc.RDVSystem.definitions.DTO.response.APIResponse.ApiResponseDto;
-import com.pkfrc.RDVSystem.services.implementations.UserInfoServiceImpl;
+import com.pkfrc.RDVSystem.services.businessLogic.implementations.UserInfoServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;

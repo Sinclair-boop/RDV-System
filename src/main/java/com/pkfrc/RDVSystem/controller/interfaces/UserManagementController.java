@@ -16,6 +16,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public interface UserManagementController {
     @GetMapping("/getUser-by-email/{email}")
     @Operation(summary = "Recuperation d' un utilisateur par son email")
-    @PreAuthorize("hasAnyRole('RESPONSABLES')")
+    @PreAuthorize("hasAnyRole('ROLE_RESPONSABLE')")
     ResponseEntity<ApiResponseDto> getUserByEmail(@PathVariable String email);
 }

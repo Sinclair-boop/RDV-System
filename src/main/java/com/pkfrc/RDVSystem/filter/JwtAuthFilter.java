@@ -1,6 +1,6 @@
 package com.pkfrc.RDVSystem.filter;
 
-import com.pkfrc.RDVSystem.services.implementations.JwtService;
+import com.pkfrc.RDVSystem.services.businessLogic.implementations.JwtService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

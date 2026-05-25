@@ -1,4 +1,4 @@
-package com.pkfrc.RDVSystem.services.interfaces;
+package com.pkfrc.RDVSystem.services.businessLogic.interfaces;
 
 import com.pkfrc.RDVSystem.definitions.DTO.request.RegisterRequest;
 import com.pkfrc.RDVSystem.definitions.DTO.response.RegisterResponse;

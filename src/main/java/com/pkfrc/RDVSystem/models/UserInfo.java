@@ -12,12 +12,11 @@ import java.util.UUID;
 @NoArgsConstructor
 @Builder
 @Table(name = "T_User")
-public class UserInfo {
+public class UserInfo extends AbstractEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
-
     @Column(unique = true, nullable = false, length = 50)
     private String ref;
 
@@ -35,19 +34,6 @@ public class UserInfo {
 
     @Column(nullable = false)
     private String password;
-
-    /**
-     * Rôles stockés sous forme de chaîne séparée par des virgules.
-     * Exemples : "ROLE_CLIENT", "ROLE_RESPONSABLE", "ROLE_ADMIN"
-     */
     @Column(nullable = false, length = 100)
     private String roles;
-
-    @Column(name = "created_at")
-    private LocalDateTime createdAt;
-
-    @PrePersist
-    protected void onCreate() {
-        this.createdAt = LocalDateTime.now();
-    }
 }

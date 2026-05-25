@@ -1,4 +1,4 @@
-package com.pkfrc.RDVSystem.services.implementations;
+package com.pkfrc.RDVSystem.services.businessLogic.implementations;
 
 import com.pkfrc.RDVSystem.definitions.DTO.request.RegisterRequest;
 import com.pkfrc.RDVSystem.definitions.DTO.response.RegisterResponse;
@@ -6,7 +6,7 @@ import com.pkfrc.RDVSystem.definitions.mapper.IUserInfoMapper;
 import com.pkfrc.RDVSystem.definitions.mapper.UserInfoMapper;
 import com.pkfrc.RDVSystem.models.UserInfo;
 import com.pkfrc.RDVSystem.models.repository.UserInfoRepository;
-import com.pkfrc.RDVSystem.services.interfaces.UserInfoService;
+import com.pkfrc.RDVSystem.services.businessLogic.interfaces.UserInfoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -53,10 +53,12 @@ public class UserInfoServiceImpl implements UserDetailsService, UserInfoService 
 
         return new User(user.getEmail(), user.getPassword(), authorities);
     }
+
     @Override
     public String addUser(RegisterRequest userInfo) {
-        userInfo.setPassword(encoder.encode(userInfo.getPassword()));
-        repository.save(userInfoMapper.toEntity(userInfo));
+        var entity = userInfoMapper.toEntity(userInfo);
+        entity.setPassword(encoder.encode(userInfo.password()));
+        repository.save(entity);
         return "User added successfully!";
     }
     @Override

@@ -1,4 +1,4 @@
-package com.pkfrc.RDVSystem.services.implementations;
+package com.pkfrc.RDVSystem.services.businessLogic.implementations;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;

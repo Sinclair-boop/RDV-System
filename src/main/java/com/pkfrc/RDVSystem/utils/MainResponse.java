@@ -1,4 +1,4 @@
-package com.pkfrc.RDVSystem;
+package com.pkfrc.RDVSystem.utils;
 
 import com.pkfrc.RDVSystem.definitions.DTO.response.APIResponse.ApiResponseDto;
 import com.pkfrc.RDVSystem.definitions.DTO.response.APIResponse.MetaDto;
@@ -110,7 +110,7 @@ public class MainResponse {
         return new ResponseEntity<>(responseDto,HttpStatus.NOT_FOUND);
     }
 
-    public static ResponseEntity<ApiResponseDto> Confict(String message) {
+    public static ResponseEntity<ApiResponseDto> responseConfict(String message) {
 
         MetaDto metaDto=MetaDto.builder()
                 .statusCode(HttpStatus.CONFLICT.value())
